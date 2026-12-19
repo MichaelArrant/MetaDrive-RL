@@ -8,6 +8,8 @@ Can a simulated autonomous vehicle still reach its destination when information 
 
 [**Technical report (PDF)**](docs/reports/Final%20Project%20Arrant%20and%20Jones.pdf) · [**Project documentary**](https://www.youtube.com/watch?v=Cj8V-b_x1pM) · [**Visual gallery**](docs/Visuals.md)
 
+[AI handoff — catch up a new AI on this project](AI_HANDOFF.md)
+
 ## Project overview
 
 ### Autonomous driving in simulation
