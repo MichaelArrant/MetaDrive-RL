@@ -1,164 +1,79 @@
-<div align="center">
+# MetaDrive — Robust Deep Reinforcement Learning
 
-| 📄 **FINAL PROJECT PAPER** | 🎥 **PROJECT VIDEO DEMO** |
-| :---: | :---: |
-|  **[👉 VIEW FULL REPORT (PDF) 👈](./Final%20Project%20Arrant%20and%20Jones.pdf)** |  **[▶️ WATCH ON YOUTUBE ▶️](https://www.youtube.com/watch?v=Cj8V-b_x1pM)** |
+![Deep reinforcement learning for autonomous driving in simulation: observation, policy, action and reward](docs/assets/banner.jpg)
 
-</div>
+Research by **Michael Arrant and Sophie Jones** — Texas A&M University, CSCE 642: Deep Reinforcement Learning, Fall 2026.
 
+Can a simulated autonomous vehicle still reach its destination when information about the road temporarily disappears? We trained and evaluated three reinforcement-learning agents to test whether training with missing observations and adding recurrent memory improve driving robustness. This is a simulation research project, **not a road-ready driving or safety system**.
 
- 
- # MetaDrive Autonomous Driving with Robust Reinforcement Learning
+[**Technical report (PDF)**](Final%20Project%20Arrant%20and%20Jones.pdf) · [**Project documentary**](https://www.youtube.com/watch?v=Cj8V-b_x1pM) · [**Visual gallery**](docs/Visuals.md)
 
-Texas A&M University — CSCE 642 Deep Reinforcement Learning - Fall 2026
+## Project overview
 
-Authors: Michael Arrant and Sophie Jones
+### Autonomous driving in simulation
 
-## Project Overview
+MetaDrive creates a simulated road, traffic and vehicle. A neural-network policy observes the environment, chooses steering and acceleration or braking, receives a reward, and learns from repeated interactions.
 
-This project investigates the robustness of reinforcement learning
-policies when important driving observations become temporarily
-unavailable.
+![Archived screenshot of the MetaDrive simulator with a red ego vehicle and surrounding traffic](docs/assets/metadrive-simulator.jpg)
 
-Three agents were developed and evaluated in MetaDrive:
+*Actual archived simulator footage. The model identity for this particular screenshot was not independently verified.*
 
-- Agent A: Feed-forward PPO trained with complete observations.
-- Agent B: Feed-forward PPO trained with intermittent lane-state dropout.
-- Agent C: Recurrent PPO-LSTM trained with the same dropout conditions as B.
+### Observation dropout
 
-The study compares dropout-aware training against clean training and
-investigates whether recurrent memory provides additional robustness.
+For the main experiment, two of the 275 input features — road-boundary distance and road-relative heading — are replaced with a fixed value during short bursts. All other features, including LiDAR, remain available. This tests a specific missing-information problem, not complete sensor failure.
 
-## Environment
+### Three learning agents
 
-- MetaDrive 0.4.3
-- Continuous steering and throttle/braking actions
-- 275-dimensional observation vector
-- 19 ego/navigation features
-- 16 nearby-vehicle features
-- 240 LiDAR measurements
+| Agent | Learning method | Research question |
+|---|---|---|
+| A | Feed-forward PPO; clean observations | How well does standard reinforcement learning handle observations it was not trained to lose? |
+| B | Feed-forward PPO; lane-state dropout | Does training with intermittent missing information make the policy more robust? |
+| C | Recurrent PPO with LSTM; same dropout | Can memory of previous observations improve robustness beyond Agent B? |
 
-The final dropout mechanism targets observation indices 1 and 2:
-distance from the right road boundary and road-relative heading.
+PPO (Proximal Policy Optimization) trains a policy to choose actions that improve expected cumulative reward. An LSTM (Long Short-Term Memory) gives Agent C a learned hidden state that can carry information between decisions.
 
-During a dropout burst, both features are replaced with 0.5.
-Each burst lasts three consecutive policy decisions.
+## Reinforcement-learning architecture
 
-Agents B and C target 30% masked policy decisions during training.
-The remaining observation features, including LiDAR, are preserved.
+![MetaDrive simulator feeds clean observations to Agent A and masked observations to Agents B and C; each agent independently chooses controls and receives reward and next state](docs/assets/rl-architecture.png)
 
-## Installation
+## Selected experimental results
 
-Recommended Python version: 3.11
+| Comparison | Evaluation condition | Destination success |
+|---|---|---|
+| A vs. B | Clean observations (5 seeds each) | A: 59.2% · B: 55.6% |
+| A vs. B | 30% lane-state dropout (5 seeds each) | A: 44.8% · B: 53.6% |
+| B vs. C | 30% lane-state dropout (20 seeds each) | B: 50.9% · C: 19.0% |
 
-From the repository root, on Windows PowerShell:
+**What we found:** Dropout-aware training improved robustness under the targeted missing-observation condition, with a modest clean-performance tradeoff. Recurrent PPO did not improve performance under the tested architecture and training protocol. The 20-seed B/C comparison does not establish that LSTMs or recurrent reinforcement learning are inherently worse.
 
-    py -3.11 -m venv .venv
-    .\.venv\Scripts\Activate.ps1
-    python -m pip install -r requirements.txt
+![Archived plot: Agent A and Agent B destination success as lane-state dropout increases](docs/assets/a-vs-b-dropout.png)
 
-The original development environment used PyTorch 2.5.1+cu121.
-GPU users may need the corresponding CUDA-enabled PyTorch installation.
+The dashed line marks the 30% training-dropout target. Evaluation above 30% is an exploratory stress test; even 100% masks only the two selected features.
 
-## Training
+[Detailed experimental results](docs/Experimental_Results.md) · [Learning curves and visual explanations](docs/Visuals.md)
 
-The following commands demonstrate the principal training entry points.
-Training from scratch is computationally expensive.
+## Documentation
 
-### Agent A
+| Research material | Where to find it |
+|---|---|
+| Technical report | [Final paper (PDF)](Final%20Project%20Arrant%20and%20Jones.pdf) |
+| Visual demonstrations | [Gallery](docs/Visuals.md) · [Documentary](https://www.youtube.com/watch?v=Cj8V-b_x1pM) |
+| Historical project logs | [Agent A](agent_a/AgentA_ProjectLog.md) · [Agent B](agent_b/AgentB_ProjectLog.md) · [Agent C](agent_c/Agent_C_Project_Log.md) |
+| Experimental results and plots | [Results guide](docs/Experimental_Results.md) |
+| Source code and configurations | [Code guide](docs/Source_Code.md) |
+| Raw data (numerical data, plot inputs and results) | [Plot data and evidence guide](docs/data/README.md) |
+| Reproducing the experiments | [Setup, training, evaluation and frozen checkpoints](docs/Reproduction.md) |
 
-    python .\agent_a\train_agent_a.py --run example_a_s0 --seed 0 --steps 2007040
+## Getting started
 
-### Agent B
+Clone the repository and create a Python 3.11 environment (Windows PowerShell):
 
-    python .\agent_b\train_agent_b_lane_state.py --run example_b_s0 --seed 0 --steps 2007040 --lane-dropout-fraction 0.30 --lane-dropout-burst 3 --lane-mask-value 0.5
+```powershell
+git clone https://github.com/HiHammy/MetaDrive-RL.git
+cd MetaDrive-RL
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-### Agent C
-
-    python .\agent_c\train_agent_c.py --run example_c_s0 --seed 0 --steps 2007040
-
-Agent C's recurrent training settings and dropout configuration
-are defined in its associated source and configuration files.
-
-Use each script's --help option to inspect supported arguments.
-The exact experimental configurations should be checked against
-the saved run metadata when reproducing the reported results.
-
-## Evaluation
-
-Evaluation requires an existing trained model checkpoint.
-
-Example Agent A baseline evaluation:
-
-    python .\agent_a\evaluate_agent.py --run example_a_s0 --checkpoint final --episodes 50
-
-Example Agent B evaluation at 30% lane-state dropout:
-
-    python .\agent_b\evaluate_agent_b_lane_state.py --run example_b_s0 --checkpoint final --episodes 50 --dropout-fraction 0.30
-
-Example Agent C evaluation at 30% lane-state dropout:
-
-    python .\agent_c\evaluate_agent_c.py --run example_c_s0 --checkpoint final --episodes 50 --dropout-fraction 0.30
-
-Run names above are examples, not the original experimental run IDs.
-
-The repository's source code alone does not include the trained
-checkpoints. Evaluation requires the corresponding model files,
-or models produced by running the training scripts.
-
-## Experimental Results
-
-Agent A versus Agent B (five training seeds):
-
-| Evaluation dropout | Agent A success | Agent B success |
-| --- | ---: | ---: |
-| 0% | 59.2% | 55.6% |
-| 30% | 44.8% | 53.6% |
-| 100% | 8.8% | 35.6% |
-
-The 100% evaluation was an exploratory stress test.
-
-Agent B versus Agent C (20 independent training seeds,
-50 validation scenarios per model, 30% lane-state dropout):
-
-| Metric | Agent B | Agent C |
-| --- | ---: | ---: |
-| Destination success | 50.9% | 19.0% |
-| Route completion | 77.7% | 55.2% |
-| Off-road termination | 20.0% | 55.6% |
-
-Agent B outperformed Agent C in destination success across all
-20 training seeds. The experiment did not establish the precise
-cause of Agent C's lower performance.
-
-## Reproducibility and Limitations
-
-The experimental design used 500 training scenarios, 50 validation
-scenarios, and 100 reserved final-test scenarios.
-
-Training and validation were separated by scenario seed ranges.
-The findings are limited to the tested simulator, observation
-features, policy configurations, and dropout mechanism.
-
-The results do not establish real-world autonomous-driving safety.
-
-## Project Structure
-
-- agent_a/ — Clean-trained PPO baseline
-- agent_b/ — PPO observation-dropout experiments
-- agent_c/ — Recurrent PPO-LSTM experiments
-- agent_b_learning_curve/ — Agent B learning-curve utilities
-- agent_c_learning_curve/ — Agent C learning-curve utilities
-- exp20/ and exp20v*/ — Expanded multi-seed experimental utilities
-
-Additional directories contain development experiments,
-diagnostics, and exploratory analyses.
-
-## Software Acknowledgments
-
-This project uses MetaDrive, Stable-Baselines3, sb3-contrib,
-Gymnasium, and PyTorch. Their respective authors retain
-credit for the underlying libraries.
-
-This repository contains student project implementations,
-configuration, experiments, and evaluation utilities.
+See the [reproduction guide](docs/Reproduction.md) for training/evaluation commands, archived model availability and environment notes. Installing dependencies alone does not reproduce a historical experiment.

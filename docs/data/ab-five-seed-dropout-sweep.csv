@@ -1,0 +1,12 @@
+evaluation_dropout_pct,agent_a_success_pct,agent_b_success_pct,scope
+0,59.2,55.6,planned_validation
+10,57.2,58.4,planned_validation
+20,54.4,53.6,planned_validation
+30,44.8,53.6,planned_validation
+40,39.2,50.8,exploratory_stress_test
+50,31.2,53.2,exploratory_stress_test
+60,27.6,44.4,exploratory_stress_test
+70,14.8,41.6,exploratory_stress_test
+80,10.8,38.8,exploratory_stress_test
+90,10.0,36.4,exploratory_stress_test
+100,8.8,35.6,exploratory_stress_test
