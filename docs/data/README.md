@@ -14,8 +14,8 @@ The three B/C files come from the archived Paper_Graph_Data_COMPLETE_20261120T20
 ## Existing research archive
 
 - [Frozen experiments and model metadata](../../frozen/)
-- [Original evidence pack ZIP](../../MetaDriveRL_Evidence_Pack.zip)
-- [Historical data inventory CSV](../../MetaDriveRL_Data_Inventory.csv)
-- [Original training/evaluation logs](../../parallel_logs/)
+- [Original evidence pack ZIP](../evidence/MetaDriveRL_Evidence_Pack.zip)
+- [Historical data inventory CSV](../evidence/MetaDriveRL_Data_Inventory.csv)
+- [Original training/evaluation logs](../../archive/parallel_logs/)
 
 The full workstation dataset and all expanded B/C checkpoints were not synchronized by this README refresh. The historical inventory is retained as-is and is not a guarantee that every listed file is tracked on GitHub.

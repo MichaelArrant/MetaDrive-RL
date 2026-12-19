@@ -1,6 +1,6 @@
 # MetaDrive — Experimental results
 
-[Project overview](../README.md) · [Technical report (PDF)](../Final%20Project%20Arrant%20and%20Jones.pdf) · [Visual gallery](Visuals.md) · [Numerical data](data/README.md)
+[Project overview](../README.md) · [Technical report (PDF)](reports/Final%20Project%20Arrant%20and%20Jones.pdf) · [Visual gallery](Visuals.md) · [Numerical data](data/README.md)
 
 ## Research design
 

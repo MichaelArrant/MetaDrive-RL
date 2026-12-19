@@ -15,7 +15,7 @@ Start with the three main agent implementations. The repository also retains man
 | Historical utilities | [archive](../archive/) — retained pilot and diagnostic code |
 | Interactive tools | [tools](../tools/) — demo, observation inspection and seed replay scripts |
 
-For an in-depth file-by-file explanation, see the [historical codebase map (Rosetta)](../MetaDriveRL_Codebase_Rosetta.md). This map describes an earlier snapshot and should not be treated as authoritative for later experiments. Use immutable frozen metadata and the latest original project log for the corresponding experiment.
+For an in-depth file-by-file explanation, see the [historical codebase map (Rosetta)](reference/MetaDriveRL_Codebase_Rosetta.md). This map describes an earlier snapshot and should not be treated as authoritative for later experiments. Use immutable frozen metadata and the latest original project log for the corresponding experiment.
 
 ## Historical project logs
 
@@ -23,4 +23,4 @@ For an in-depth file-by-file explanation, see the [historical codebase map (Rose
 - [Agent B — observation dropout](../agent_b/AgentB_ProjectLog.md)
 - [Agent C — full recurrent-study log](../agent_c/Agent_C_Project_Log.md)
 - [Agent C — shorter pointer/legacy log](../agent_c/AgentC_ProjectLog.md)
-- [Training and evaluation console logs](../parallel_logs/)
+- [Training and evaluation console logs](../archive/parallel_logs/)

@@ -1,6 +1,6 @@
 # MetaDrive — Setup and reproduction
 
-[Project overview](../README.md) · [Technical report](../Final%20Project%20Arrant%20and%20Jones.pdf) · [Source guide](Source_Code.md)
+[Project overview](../README.md) · [Technical report](reports/Final%20Project%20Arrant%20and%20Jones.pdf) · [Source guide](Source_Code.md)
 
 ## Environment and installation
 

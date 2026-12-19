@@ -6,7 +6,7 @@ Research by **Michael Arrant and Sophie Jones** — Texas A&M University, CSCE 6
 
 Can a simulated autonomous vehicle still reach its destination when information about the road temporarily disappears? We trained and evaluated three reinforcement-learning agents to test whether training with missing observations and adding recurrent memory improve driving robustness. This is a simulation research project, **not a road-ready driving or safety system**.
 
-[**Technical report (PDF)**](Final%20Project%20Arrant%20and%20Jones.pdf) · [**Project documentary**](https://www.youtube.com/watch?v=Cj8V-b_x1pM) · [**Visual gallery**](docs/Visuals.md)
+[**Technical report (PDF)**](docs/reports/Final%20Project%20Arrant%20and%20Jones.pdf) · [**Project documentary**](https://www.youtube.com/watch?v=Cj8V-b_x1pM) · [**Visual gallery**](docs/Visuals.md)
 
 ## Project overview
 
@@ -54,9 +54,11 @@ The dashed line marks the 30% training-dropout target. Evaluation above 30% is a
 
 ## Documentation
 
+[Browse the documentation index](docs/README.md).
+
 | Research material | Where to find it |
 |---|---|
-| Technical report | [Final paper (PDF)](Final%20Project%20Arrant%20and%20Jones.pdf) |
+| Technical report | [Final paper (PDF)](docs/reports/Final%20Project%20Arrant%20and%20Jones.pdf) |
 | Visual demonstrations | [Gallery](docs/Visuals.md) · [Documentary](https://www.youtube.com/watch?v=Cj8V-b_x1pM) |
 | Historical project logs | [Agent A](agent_a/AgentA_ProjectLog.md) · [Agent B](agent_b/AgentB_ProjectLog.md) · [Agent C](agent_c/Agent_C_Project_Log.md) |
 | Experimental results and plots | [Results guide](docs/Experimental_Results.md) |

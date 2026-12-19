@@ -1,6 +1,6 @@
 # MetaDrive — Visual gallery
 
-[Project overview](../README.md) · [Technical report (PDF)](../Final%20Project%20Arrant%20and%20Jones.pdf) · [Experimental results](Experimental_Results.md)
+[Project overview](../README.md) · [Technical report (PDF)](reports/Final%20Project%20Arrant%20and%20Jones.pdf) · [Experimental results](Experimental_Results.md)
 
 The banner is an illustration. The simulation capture and result plots below are archived project outputs; the architecture diagram is an explanatory schematic.
 

@@ -17,6 +17,10 @@ $aPreflight = Join-Path $root 'evaluate_frozen_agent_a_dropout.py'
 
 # Existing unified A0/B20 sweep from the completed experiment.
 $priorSweep = Join-Path $root 'parallel_logs\lidar_sweep_0_100_20260929_220502\AB_lidar_sweep_0_100.csv'
+# Published historical logs are archived; prefer live-run evidence if available.
+if (-not (Test-Path -LiteralPath $priorSweep -PathType Leaf)) {
+    $priorSweep = Join-Path $root 'archive\parallel_logs\lidar_sweep_0_100_20260929_220502\AB_lidar_sweep_0_100.csv'
+}
 
 $trainingSeeds = @(0,1,2,3,4)
 $severities = @(0,10,20,30,40,50,60,70,80,90,100)
