@@ -1,4 +1,4 @@
-# MetaDrive — Robust Deep Reinforcement Learning - 2026
+# MetaDrive — Deep Reinforcement Learning - 2026
 
 ![Deep reinforcement learning for autonomous driving in simulation: observation, policy, action and reward](docs/assets/banner.jpg)
 
