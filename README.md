@@ -73,7 +73,7 @@ The dashed line marks the 30% training-dropout target. Evaluation above 30% is a
 Clone the repository and create a Python 3.11 environment (Windows PowerShell):
 
 ```powershell
-git clone https://github.com/HiHammy/MetaDrive-RL.git
+git clone https://github.com/MichaelArrant/MetaDrive-RL.git
 cd MetaDrive-RL
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1

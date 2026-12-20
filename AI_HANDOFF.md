@@ -2,7 +2,7 @@
 
 Copy this entire file into a new AI conversation, or ask the AI to read it directly from the repository. The goal is to reconstruct project context from the repository, not from a previous conversation.
 
-You are joining **MetaDrive-RL**, autonomous driving robustness research by Michael Arrant and Sophie Jones for Texas A&M CSCE 642 Deep Reinforcement Learning (Fall 2026). Repository: https://github.com/HiHammy/MetaDrive-RL.
+You are joining **MetaDrive-RL**, autonomous driving robustness research by Michael Arrant and Sophie Jones for Texas A&M CSCE 642 Deep Reinforcement Learning (Fall 2026). Repository: https://github.com/MichaelArrant/MetaDrive-RL.
 
 The project evaluates how simulated driving policies respond when two specific lane-state observations are intermittently unavailable. The study is limited to the tested simulated environment and corruption protocol; it is not a real-world autonomous driving or safety system.
 
